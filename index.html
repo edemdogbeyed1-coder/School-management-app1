@@ -962,14 +962,14 @@ async function nurCanvas(k,pid){const d=nur(),cl=n.classes[k],p=cl.pupils.find(q
  x.fillStyle="#fff";x.fillRect(0,0,W,HH);x.strokeStyle="#0A4F3D";x.lineWidth=4;x.strokeRect(24,24,W-48,HH-48);x.lineWidth=1.5;x.strokeRect(34,34,W-68,HH-68);
  let img=null;if(s.logo)img=await new Promise(res=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>res(null);i.src=s.logo});
  if(img){x.globalAlpha=.12;x.drawImage(img,(W-760)/2,(HH-760)/2,760,760);x.globalAlpha=1}
- let y=100;if(img)x.drawImage(img,L,y-10,125,125);const cx=W/2+(img?60:0);x.textAlign="center";x.fillStyle="#0A4F3D";x.font="700 46px "+TNR;x.fillText(String(s.school||""),cx,y+50);x.fillStyle="#222";x.font="26px "+TNR;if(s.address)x.fillText(String(s.address),cx,y+95);
- y+=140;x.strokeStyle="#0A4F3D";x.lineWidth=3;x.beginPath();x.moveTo(L,y);x.lineTo(R,y);x.stroke();
- y+=38;x.fillStyle="#3a3a3a";rr(x,(W-640)/2,y,640,62,14);x.fill();x.fillStyle="#fff";x.font="700 34px "+AR;x.textAlign="center";x.fillText("END OF TERM ASSESSMENT",W/2,y+43);y+=62+52;
+ const secs0=d.items[k],cpt=secs0.reduce((q,sc)=>q+sc.items.length,0)+1>20;let y=cpt?60:100;if(img)x.drawImage(img,L,y-10,cpt?95:125,cpt?95:125);const cx=W/2+(img?60:0);x.textAlign="center";x.fillStyle="#0A4F3D";x.font="700 46px "+TNR;x.fillText(String(s.school||""),cx,y+50);x.fillStyle="#222";x.font="26px "+TNR;if(s.address)x.fillText(String(s.address),cx,y+95);
+ y+=cpt?105:140;x.strokeStyle="#0A4F3D";x.lineWidth=3;x.beginPath();x.moveTo(L,y);x.lineTo(R,y);x.stroke();
+ y+=cpt?20:38;x.fillStyle="#3a3a3a";rr(x,(W-640)/2,y,640,cpt?52:62,14);x.fill();x.fillStyle="#fff";x.font="700 34px "+AR;x.textAlign="center";x.fillText("END OF TERM ASSESSMENT",W/2,y+(cpt?37:43));y+=(cpt?52:62)+(cpt?38:52);
  const fld=(lab,v,xs,minw,fs)=>{x.textAlign="left";x.fillStyle="#111";x.font=fs+"px "+TNR;x.fillText(lab,xs,y);const vx=xs+x.measureText(lab).width+10;x.font="700 "+fs+"px "+TNR;const t=String(v||""),vw=Math.max(minw||90,x.measureText(t).width+22);x.fillText(t,vx+8,y-2);x.lineWidth=1.5;x.strokeStyle="#222";x.beginPath();x.moveTo(vx,y+7);x.lineTo(vx+vw,y+7);x.stroke();return vx+vw+26};
- fld("NAME:",p.name,L,760,28);y+=52;let e=fld("CLASS:",nm,L,150,28);e=fld("TERM:",term,e,160,28);fld("YEAR:",s.year,e,130,28);y+=52;
- e=fld("NO. ON ROLL:",String(cl.pupils.length),L,70,23);e=fld("SCH. CLOSES ON:",nurDate(dt.closes),e,140,23);fld("SCH. RE-OPENS ON:",nurDate(dt.reopens),e,140,23);y+=48;
+ fld("NAME:",p.name,L,760,28);y+=cpt?42:52;let e=fld("CLASS:",nm,L,150,28);e=fld("TERM:",term,e,160,28);fld("YEAR:",s.year,e,130,28);y+=cpt?42:52;
+ e=fld("NO. ON ROLL:",String(cl.pupils.length),L,70,23);e=fld("SCH. CLOSES ON:",nurDate(dt.closes),e,140,23);fld("SCH. RE-OPENS ON:",nurDate(dt.reopens),e,140,23);y+=cpt?38:48;
  x.textAlign="left";x.fillStyle="#111";let kx=L;[["VG"," = Very Good     "],["G"," = Good     "],["NES"," = Needs Effort And Special Attention"]].forEach(a=>{x.font="700 23px "+TNR;x.fillText(a[0],kx,y);kx+=x.measureText(a[0]).width;x.font="23px "+TNR;x.fillText(a[1],kx,y);kx+=x.measureText(a[1]).width});y+=22;
- const secs=d.items[k],nRows=secs.reduce((a,sc)=>a+sc.items.length,0)+1,nTitles=secs.filter(sc=>sc.title).length,footer=270,avail=HH-70-footer-y-(nTitles*52)-(secs.length*12),rh=Math.max(22,Math.min(62,Math.floor(avail/nRows))),fs=Math.max(14,Math.min(28,Math.round(rh*.5))),cw=150,iw=(R-L)-3*cw;
+ const secs=d.items[k],nRows=secs.reduce((a,sc)=>a+sc.items.length,0)+1,nTitles=secs.filter(sc=>sc.title).length,footer=cpt?205:270,avail=HH-70-footer-y-(nTitles*52)-(secs.length*12),rh=Math.max(cpt?18:22,Math.min(62,Math.floor(avail/nRows))),fs=Math.max(cpt?12:14,Math.min(28,Math.round(rh*.5))),cw=150,iw=(R-L)-3*cw;
  secs.forEach((sc,si)=>{if(sc.title){y+=36;x.textAlign="left";x.fillStyle="#111";x.font="700 "+Math.max(18,fs)+"px "+TNR;x.fillText(sc.title,L,y);y+=16}else y+=8;
   if(si===0){x.font="700 "+fs+"px "+TNR;x.textAlign="center";x.lineWidth=1.5;x.strokeStyle="#222";["VG","G","NES"].forEach((h,i)=>{const bx=L+iw+i*cw;x.strokeRect(bx,y,cw,rh);x.fillStyle="#111";x.fillText(h,bx+cw/2,y+rh*.5+fs*.35)});y+=rh}
   sc.items.forEach(it=>{x.lineWidth=1.5;x.strokeStyle="#222";x.strokeRect(L,y,iw,rh);let f=fs;x.font=f+"px "+TNR;while(x.measureText(it).width>iw-26&&f>11){f--;x.font=f+"px "+TNR}x.textAlign="left";x.fillStyle="#111";x.fillText(it,L+14,y+rh*.5+f*.34);
@@ -1260,6 +1260,351 @@ jt.schools=()=>window.__schoolsView();
 const prevAll=window.__allTabs;
 window.__allTabs=l=>{const base=prevAll(l).slice();if(!window.__owner)return base;base.unshift(["schools","Schools (owner)",'<path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6M9 11h.01M15 11h.01"/>']);return base};
 })();
+/* ===== Lesson plans v2: paste lesson note and scheme of learning, send for vetting, PDF ===== */
+(function(){
+const S={cloud:null,sub:false,edit:"",vf:"pending"};
+const LF2=[["topic","Topic / sub-strand",1],["ind","Content standard / indicator",1],["obj","Lesson objectives",2],["tlm","Teaching and learning materials",2],["start","Starter (introduction)",2],["main","Main activities",3],["plen","Plenary and assessment",2],["homework","Homework",2],["refl","Reflection after the lesson",2]];
+const BIG=[["sol","Scheme of learning (paste the week's scheme here)",6],["note","Downloaded lesson note (paste it here)",10]];
+const lpL=()=>{if(!Array.isArray(n.lessons))n.lessons=[];return n.lessons};
+const dS=d=>{try{return new Date(d+"T12:00:00").toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",year:"numeric"})}catch(e){return d||""}};
+const tS=ms=>{try{return new Date(ms).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}catch(e){return""}};
+const me=()=>{if(isAdmin())return AU().adminName||AU().adminTitle||"Head Teacher";const t=meT();return t&&t.name?t.name:"Teacher"};
+const val=id=>{const x=document.getElementById(id);return x?x.value.trim():""};
+const root=()=>window.__cloud&&window.__cloud._root?window.__cloud._root:null;
+const TH='border:.8pt solid #000;padding:1.6mm;background:#e4eae3;font-size:10pt;text-align:left;',TD='border:.8pt solid #000;padding:1.6mm;font-size:10pt;text-align:left;vertical-align:top;';
+function attach(){const r=root();if(S.sub||!r)return;S.sub=true;try{r.child("lessons").on("value",s=>{S.cloud=s.val()||{};if(n.ui.tab!=="lessons")return;const typing=["lp_topic","lp_note","lp_sol","lp_main","lp_obj"].some(i=>{const x=document.getElementById(i);return x&&x.value});if(!typing)N(!0)},()=>{S.sub=false})}catch(e){S.sub=false}}
+const stat=r=>{const c=S.cloud&&S.cloud[r.id];if(!c)return{t:"Draft (not sent)",c:"#6b7a75"};if(c.status==="approved")return{t:"Vetted: approved",c:"#0E6B52"};if(c.status==="returned")return{t:"Returned for correction",c:"#B3342B"};return{t:"Sent, waiting for vetting",c:"#9A6F10"}};
+const badge=s=>'<span style="background:'+s.c+';color:#fff;border-radius:10px;padding:1px 9px;font-size:12px;white-space:nowrap">'+u(s.t)+'</span>';
+const card=h=>'<div style="border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:10px 12px;margin:8px 0">'+h+'</div>';
+const body=r=>[["Topic",r.topic],["Content standard / indicator",r.ind],["Lesson objectives",r.obj],["Teaching and learning materials",r.tlm],["Starter",r.start],["Main activities",r.main],["Plenary and assessment",r.plen],["Homework",r.homework],["Reflection",r.refl],["Scheme of learning",r.sol],["Downloaded lesson note",r.note]].filter(x=>x[1]);
+
+window.__lessonView=function(){attach();const a=n.ui.cls,names=j(a),adm=isAdmin(),mine=adm?null:new Set((asg(a)||[]).map(i=>names[i])),subs=(names.filter(x=>!mine||mine.has(x)).length?names.filter(x=>!mine||mine.has(x)):names),ed=S.edit?lpL().find(x=>x.id===S.edit):null,v=k=>ed?(ed[k]||""):"";
+ let h='<h2>Lesson plans</h2><p class="muted">Write or paste your lesson plan, send it to the Head Teacher for vetting, and share it as a PDF. Plans are kept on this phone; sent copies are also saved with the school.</p>';
+ h+='<h3>'+(ed?"Edit lesson plan":"New lesson plan")+' for '+U(ed?ed.cls:a)+'</h3><div class="form"><div><label for="lp_sub">Subject</label><select id="lp_sub">'+subs.map(x=>'<option'+(ed&&ed.sub===x?" selected":"")+'>'+u(x)+'</option>').join("")+'</select></div><div><label for="lp_date">Date</label><input id="lp_date" type="date" value="'+u(ed?ed.date:today())+'"></div><div><label for="lp_dur">Duration</label><input id="lp_dur" value="'+u(ed?ed.dur:"40 minutes")+'"></div>';
+ LF2.forEach(f=>{h+='<div style="grid-column:1/-1"><label for="lp_'+f[0]+'">'+f[1]+'</label><textarea id="lp_'+f[0]+'" rows="'+f[2]+'" style="width:100%">'+u(v(f[0]))+'</textarea></div>'});
+ BIG.forEach(f=>{h+='<div style="grid-column:1/-1"><label for="lp_'+f[0]+'"><b>'+f[1]+'</b></label><textarea id="lp_'+f[0]+'" rows="'+f[2]+'" style="width:100%" placeholder="Long-press here and choose Paste">'+u(v(f[0]))+'</textarea></div>'});
+ h+='</div><div class="tools"><button class="btn" data-tb="lp2save">'+(ed?"Update lesson plan":"Save lesson plan")+'</button>'+(ed?'<button class="btn ghost" data-tb="lp2cancel">Cancel edit</button>':"")+'</div>';
+ const L=lpL().slice().sort((x,y)=>x.date<y.date?1:x.date>y.date?-1:0);
+ h+='<h3>My lesson plans</h3>'+(L.length?L.map(e=>{const s=stat(e),c=S.cloud&&S.cloud[e.id];return card('<div class="muted" style="font-size:12.5px">'+u(dS(e.date))+' &middot; '+u(U(e.cls))+' &middot; '+u(e.sub)+'</div><b>'+u(e.topic||"(no topic)")+'</b><div style="margin:4px 0">'+badge(s)+(c&&c.sentAt?' <span class="muted" style="font-size:12.5px">Sent '+u(tS(c.sentAt))+'</span>':"")+'</div>'+(c&&c.vetNote?'<div style="margin:4px 0"><b>Comment from '+u(c.vetBy||"Head Teacher")+':</b> '+u(c.vetNote)+'</div>':"")+'<div class="tools"><button class="btn sm" data-tb="lp2send" data-id="'+u(e.id)+'">'+(c?"Send again":"Send for vetting")+'</button><button class="btn ghost sm" data-tb="lp2pdf" data-id="'+u(e.id)+'">Share PDF</button><button class="btn ghost sm" data-tb="lp2print" data-id="'+u(e.id)+'">Print</button><button class="btn ghost sm" data-tb="lp2edit" data-id="'+u(e.id)+'">Edit</button><button class="btn ghost sm" data-tb="lp2dup" data-id="'+u(e.id)+'">Copy to today</button><button class="btn warn sm" data-tb="lp2del" data-id="'+u(e.id)+'">Delete</button></div>')}).join(""):'<div class="empty">No lesson plans saved yet.</div>');
+ if(adm){const all=Object.keys(S.cloud||{}).map(k=>S.cloud[k]).sort((x,y)=>(y.sentAt||0)-(x.sentAt||0)),f=S.vf,list=all.filter(x=>f==="all"||(f==="pending"?x.status==="sent":x.status===f)),np=all.filter(x=>x.status==="sent").length;
+  h+='<h3>Lesson plans sent for vetting'+(np?' ('+np+' waiting)':"")+'</h3><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px">'+[["pending","Waiting"],["approved","Approved"],["returned","Returned"],["all","All"]].map(x=>'<button class="btn sm'+(f===x[0]?"":" ghost")+'" data-tb="vtfilter" data-f="'+x[0]+'">'+x[1]+'</button>').join("")+'</div><div class="tools"><button class="btn ghost sm" data-tb="vtreg">Print vetting register</button></div>';
+  h+=root()?"":'<div class="notice">Not connected to the school online. Sent lesson plans will show when you are connected.</div>';
+  h+=list.length?list.map(r=>card('<div class="muted" style="font-size:12.5px">'+u(r.by||"")+' &middot; '+u(r.clsLabel||"")+' &middot; '+u(r.sub||"")+' &middot; lesson '+u(dS(r.date))+'</div><b>'+u(r.topic||"(no topic)")+'</b><div style="margin:4px 0">'+badge(stat(r))+' <span class="muted" style="font-size:12.5px">Sent '+u(tS(r.sentAt))+'</span></div>'+(r.vetNote?'<div style="margin:4px 0"><b>Comment:</b> '+u(r.vetNote)+'</div>':"")+'<details><summary><b>Read the lesson plan</b></summary>'+body(r).map(x=>'<div style="margin:6px 0"><b>'+u(x[0])+'</b><div style="white-space:pre-wrap">'+u(x[1])+'</div></div>').join("")+'</details><div class="tools"><button class="btn sm" data-tb="vtok" data-id="'+u(r.id)+'">Approve</button><button class="btn ghost sm" data-tb="vtret" data-id="'+u(r.id)+'">Return with comment</button><button class="btn ghost sm" data-tb="vtpdf" data-id="'+u(r.id)+'">Share PDF</button><button class="btn ghost sm" data-tb="vtprint" data-id="'+u(r.id)+'">Print</button></div>')).join(""):'<div class="empty">Nothing here.</div>'}
+ return h};
+
+/* ---- print and PDF ---- */
+function html(r){const rows=[["Teacher",r.by||me()],["Class",r.clsLabel||U(r.cls)],["Subject",r.sub],["Date",dS(r.date)],["Duration",r.dur]].concat(body(r)),c=S.cloud&&S.cloud[r.id];
+ const vet=c&&c.status&&c.status!=="sent"?'<p style="font-size:10.5pt;margin-top:4mm"><b>Vetting:</b> '+(c.status==="approved"?"Approved":"Returned for correction")+' by '+u(c.vetBy||"Head Teacher")+' on '+u(tS(c.vetAt))+(c.vetNote?'. Comment: '+u(c.vetNote):"")+'</p>':"";
+ return'<div class="tbl-print" style="font-family:\'Times New Roman\',serif;color:#111"><div style="text-align:center;border-bottom:2pt solid #0A4F3D;padding-bottom:3mm;margin-bottom:4mm"><div style="font:700 17pt \'Times New Roman\',serif;color:#0A4F3D">'+u(n.settings.school)+'</div><div style="font:700 13pt \'Times New Roman\',serif;letter-spacing:.06em;margin-top:1mm">LESSON PLAN</div><div style="font-size:10.5pt">'+u(n.settings.term)+' '+u(n.settings.year)+'</div></div><table style="border-collapse:collapse;width:100%;table-layout:fixed">'+rows.map(x=>'<tr><td style="'+TH+'width:28%"><b>'+u(x[0])+'</b></td><td style="'+TD+'white-space:pre-wrap">'+u(x[1]||"")+'</td></tr>').join("")+'</table>'+vet+'<div style="display:flex;gap:12mm;margin-top:12mm;font-size:10pt"><div style="flex:1;border-top:1pt solid #000;text-align:center;padding-top:1.5mm">Teacher</div><div style="flex:1;border-top:1pt solid #000;text-align:center;padding-top:1.5mm">Head Teacher / Supervisor (vetting signature)</div></div></div>'}
+async function pagesOf(r){const W=1240,H=1754,M=90,TW=W-2*M,TNR='"Times New Roman",Times,serif',pages=[];let cv,x,y;const c=S.cloud&&S.cloud[r.id];
+ const np=()=>{cv=document.createElement("canvas");cv.width=W;cv.height=H;x=cv.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,W,H);pages.push(cv);y=M;x.textAlign="center";x.fillStyle="#0A4F3D";x.font="700 40px "+TNR;x.fillText(String(n.settings.school||""),W/2,y+38);y+=62;x.fillStyle="#111";x.font="700 28px "+TNR;x.fillText("LESSON PLAN  -  "+n.settings.term+" "+n.settings.year,W/2,y+26);y+=44;x.strokeStyle="#0A4F3D";x.lineWidth=3;x.beginPath();x.moveTo(M,y);x.lineTo(W-M,y);x.stroke();y+=34;x.textAlign="left"};
+ const wrap=(t,f)=>{x.font=f;const o=[];String(t||"").split(/\r?\n/).forEach(p=>{if(!p.trim()){o.push("");return}let l="";p.split(/\s+/).forEach(w=>{const q=l?l+" "+w:w;if(x.measureText(q).width>TW&&l){o.push(l);l=w}else l=q});o.push(l)});return o};
+ const sec=(lab,t)=>{if(!t)return;if(y>H-M-120)np();x.fillStyle="#0A4F3D";x.font="700 27px "+TNR;x.fillText(lab,M,y+24);y+=40;x.fillStyle="#111";wrap(t,"25px "+TNR).forEach(l=>{if(y>H-M-40){np();x.fillStyle="#111"}x.font="25px "+TNR;x.fillText(l,M,y+22);y+=34});y+=14};
+ np();[["Teacher",r.by||me()],["Class",r.clsLabel||U(r.cls)],["Subject",r.sub],["Date",dS(r.date)],["Duration",r.dur]].forEach(q=>{x.font="700 26px "+TNR;x.fillStyle="#111";x.fillText(q[0]+":",M,y+22);x.font="26px "+TNR;x.fillText(String(q[1]||""),M+210,y+22);y+=38});y+=14;
+ body(r).forEach(q=>sec(q[0],q[1]));
+ if(c&&c.status&&c.status!=="sent")sec("Vetting",(c.status==="approved"?"Approved":"Returned for correction")+" by "+(c.vetBy||"Head Teacher")+" on "+tS(c.vetAt)+(c.vetNote?"\nComment: "+c.vetNote:""));
+ if(y>H-M-150)np();y=Math.max(y+70,H-M-90);x.strokeStyle="#111";x.lineWidth=2;x.beginPath();x.moveTo(M,y);x.lineTo(M+440,y);x.moveTo(W-M-440,y);x.lineTo(W-M,y);x.stroke();x.fillStyle="#111";x.font="22px "+TNR;x.textAlign="center";x.fillText("Teacher",M+220,y+30);x.fillText("Head Teacher / Supervisor",W-M-220,y+30);
+ pages.forEach((p,i)=>{const g=p.getContext("2d");g.fillStyle="#555";g.font="20px "+TNR;g.textAlign="center";g.fillText("Page "+(i+1)+" of "+pages.length,W/2,H-40)});return pages}
+async function sharePdf(r){try{R("Preparing PDF...");const js=[];for(const c of await pagesOf(r))js.push(await canvasJpeg(c));const blob=makePDF(js),name=sanitize((r.sub||"Lesson")+"_"+(r.topic||"plan"))+"_Lesson_Plan.pdf",f=new File([blob],name,{type:"application/pdf"});
+ if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:name})}catch(er){if(!er||er.name!=="AbortError")saveBlob(blob,name)}}else{saveBlob(blob,name);R("PDF saved on this device")}}catch(e){R("Could not make the PDF. Use Print and choose Save as PDF.")}}
+function register(){const all=Object.keys(S.cloud||{}).map(k=>S.cloud[k]).sort((a,b)=>(a.sentAt||0)-(b.sentAt||0));
+ J('<div class="tbl-print" style="font-family:\'Times New Roman\',serif;color:#111"><div style="text-align:center;border-bottom:2pt solid #0A4F3D;padding-bottom:3mm;margin-bottom:4mm"><div style="font:700 17pt \'Times New Roman\',serif;color:#0A4F3D">'+u(n.settings.school)+'</div><div style="font:700 13pt \'Times New Roman\',serif;margin-top:1mm">LESSON PLAN VETTING REGISTER</div><div style="font-size:10.5pt">'+u(n.settings.term)+' '+u(n.settings.year)+'</div></div><table style="border-collapse:collapse;width:100%;table-layout:fixed"><colgroup><col style="width:4%"><col style="width:16%"><col style="width:9%"><col style="width:13%"><col style="width:19%"><col style="width:10%"><col style="width:11%"><col style="width:18%"></colgroup><thead><tr><th style="'+TH+'">No.</th><th style="'+TH+'">Teacher</th><th style="'+TH+'">Class</th><th style="'+TH+'">Subject</th><th style="'+TH+'">Topic</th><th style="'+TH+'">Sent</th><th style="'+TH+'">Status</th><th style="'+TH+'">Comment / sign</th></tr></thead><tbody>'+all.map((r,i)=>'<tr style="page-break-inside:avoid"><td style="'+TD+'">'+(i+1)+'</td><td style="'+TD+'">'+u(r.by||"")+'</td><td style="'+TD+'">'+u(r.clsLabel||"")+'</td><td style="'+TD+'">'+u(r.sub||"")+'</td><td style="'+TD+'">'+u(r.topic||"")+'</td><td style="'+TD+'">'+u(tS(r.sentAt))+'</td><td style="'+TD+'">'+u(r.status==="approved"?"Approved":r.status==="returned"?"Returned":"Waiting")+'</td><td style="'+TD+'">'+u(r.vetNote||"")+'</td></tr>').join("")+'</tbody></table></div>',!1,!1)}
+
+/* ---- actions ---- */
+const upd=(id,o)=>{const r=root();if(!r){R("Not connected to the school online");return Promise.reject()}return r.child("lessons/"+id).update(o)};
+document.addEventListener("click",async e=>{const t=e.target.closest&&e.target.closest("[data-tb^='lp2'],[data-tb^='vt']");if(!t||!ROLE||isParent())return;const a=t.dataset.tb,id=t.dataset.id,mineRec=()=>lpL().find(q=>q.id===id),cloudRec=()=>S.cloud&&S.cloud[id];
+ if(a==="lp2save"){const o=S.edit&&mineRec()?mineRec():{id:Date.now().toString(36),cls:n.ui.cls};o.sub=val("lp_sub");o.date=val("lp_date")||today();o.dur=val("lp_dur");LF2.concat(BIG).forEach(f=>{o[f[0]]=val("lp_"+f[0])});if(!o.topic){R("Type the topic first");return}if(!S.edit)lpL().push(o);S.edit="";b();N(!0);R("Lesson plan saved on this phone")}
+ else if(a==="lp2cancel"){S.edit="";N(!0)}
+ else if(a==="lp2edit"){if(mineRec()){S.edit=id;N(!0);window.scrollTo(0,0)}}
+ else if(a==="lp2del"){if(confirm("Delete this lesson plan from this phone? A copy already sent stays with the school.")){n.lessons=lpL().filter(x=>x.id!==id);b();N(!0)}}
+ else if(a==="lp2dup"){const x=mineRec();if(x){const c=JSON.parse(JSON.stringify(x));c.id=Date.now().toString(36);c.date=today();c.refl="";lpL().push(c);b();N(!0);R("Copied with today's date")}}
+ else if(a==="lp2print"){const x=mineRec();if(x)J(html(Object.assign({by:me(),clsLabel:U(x.cls)},x)),!1,!1)}
+ else if(a==="lp2pdf"){const x=mineRec();if(x)sharePdf(Object.assign({by:me(),clsLabel:U(x.cls)},x))}
+ else if(a==="lp2send"){const x=mineRec(),r=root();if(!x)return;if(!r){R("You are not connected to the school online. Connect and try again.");return}
+  try{await r.child("lessons/"+x.id).set(Object.assign({},x,{by:me(),byRole:isAdmin()?"admin":"teacher",clsLabel:U(x.cls),sentAt:Date.now(),status:"sent",term:n.settings.term+" "+n.settings.year}));R("Sent to the Head Teacher for vetting")}catch(er){R("Could not send: "+(er&&er.code||"error"))}}
+ else if(a==="vtfilter"){S.vf=t.dataset.f;N(!0)}
+ else if(a==="vtreg"){if(isAdmin())register()}
+ else if(a==="vtprint"){const c=cloudRec();if(c&&isAdmin())J(html(c),!1,!1)}
+ else if(a==="vtpdf"){const c=cloudRec();if(c)sharePdf(c)}
+ else if(a==="vtok"){if(!isAdmin())return;const nt=prompt("Comment (optional)","");if(nt===null)return;try{await upd(id,{status:"approved",vetNote:nt.trim(),vetBy:me(),vetAt:Date.now()});R("Approved")}catch(er){}}
+ else if(a==="vtret"){if(!isAdmin())return;const nt=prompt("What must the teacher correct?","");if(nt===null)return;if(!nt.trim()){R("Write the comment first");return}try{await upd(id,{status:"returned",vetNote:nt.trim(),vetBy:me(),vetAt:Date.now()});R("Returned to the teacher")}catch(er){}}
+});
+})();
+/* ===== Teaching portfolio: per class and subject, monitored by the Head Teacher ===== */
+(function(){
+const S={p:null,l:null,sub:false,dc:"",ds:"",tf:"all"};
+const TYPES=[["homework","Homework"],["exercise","Class exercise"],["notes","Teaching notes"],["sol","Scheme of learning"]];
+const TL=Object.fromEntries(TYPES.concat([["lesson","Lesson plan"]]));
+const curTerm=()=>n.settings.term+" "+n.settings.year;
+const root=()=>window.__cloud&&window.__cloud._root?window.__cloud._root:null;
+const val=id=>{const x=document.getElementById(id);return x?x.value.trim():""};
+const dS=d=>{try{return new Date(d+"T12:00:00").toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",year:"numeric"})}catch(e){return d||""}};
+const tS=ms=>{try{return new Date(ms).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}catch(e){return""}};
+const me=()=>{if(isAdmin())return AU().adminName||AU().adminTitle||"Head Teacher";const t=meT();return t&&t.name?t.name:"Teacher"};
+const TH='border:.8pt solid #000;padding:1.4mm;background:#e4eae3;font-size:9.5pt;text-align:left;',TD='border:.8pt solid #000;padding:1.4mm;font-size:9.5pt;text-align:left;vertical-align:top;';
+const arr=o=>Object.keys(o||{}).map(k=>o[k]);
+const items=()=>arr(S.p).map(x=>({src:"p",id:x.id,type:x.type,cls:String(x.cls),sub:x.sub,by:x.by,date:x.date,title:x.title,text:x.text,due:x.due,term:x.term,at:x.createdAt||0,status:x.status||"",note:x.vetNote||"",vby:x.vetBy||"",vat:x.vetAt||0}))
+ .concat(arr(S.l).map(x=>({src:"l",id:x.id,type:"lesson",cls:String(x.cls),sub:x.sub,by:x.by,date:x.date,title:x.topic,text:[x.obj,x.main,x.sol,x.note].filter(Boolean).join("\n\n"),term:x.term,at:x.sentAt||0,status:x.status==="sent"?"":x.status||"",sent:true,note:x.vetNote||"",vby:x.vetBy||"",vat:x.vetAt||0})));
+const inTerm=x=>S.tf==="all"||!x.term||x.term===curTerm();
+const stats=(c,s)=>{const L=items().filter(x=>x.cls===String(c)&&x.sub===s&&inTerm(x)),cnt=t=>L.filter(x=>x.type===t).length,last=L.reduce((m,x)=>Math.max(m,x.at||0),0);return{L,lessons:cnt("lesson"),lv:L.filter(x=>x.type==="lesson"&&x.status==="approved").length,hw:cnt("homework"),ex:cnt("exercise"),nt:cnt("notes"),sol:cnt("sol"),last,by:[...new Set(L.map(x=>x.by).filter(Boolean))],vet:L.filter(x=>x.status==="approved").length,ret:L.filter(x=>x.status==="returned").length}};
+const ago=ms=>ms?Math.floor((Date.now()-ms)/864e5):null;
+const flagOf=st=>{const f=[];if(!st.lessons)f.push("No lesson plan sent");const d=ago(st.last);if(d===null)f.push("No activity yet");else if(d>=14)f.push("No activity for "+d+" days");if(st.ret)f.push(st.ret+" returned");return f};
+const summ=st=>'Lessons '+st.lessons+(st.lessons?' ('+st.lv+' vetted)':"")+' &middot; Homework '+st.hw+' &middot; Exercises '+st.ex+' &middot; Notes '+st.nt+(st.sol?' &middot; Scheme '+st.sol:"");
+const badge=(s,txt,c)=>'<span style="background:'+c+';color:#fff;border-radius:10px;padding:1px 9px;font-size:12px;white-space:nowrap">'+u(txt)+'</span>';
+const stBadge=x=>x.status==="approved"?badge(0,"Vetted","#0E6B52"):x.status==="returned"?badge(0,"Returned","#B3342B"):x.type==="lesson"?badge(0,"Waiting for vetting","#9A6F10"):badge(0,"Not vetted","#6b7a75");
+const card=(h,ex)=>'<div style="border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:10px 12px;margin:8px 0;'+(ex||"")+'">'+h+'</div>';
+function attach(){const r=root();if(S.sub||!r)return;S.sub=true;const re=()=>{if(n.ui.tab!=="portfolio")return;const typing=["pf_title","pf_text"].some(i=>{const x=document.getElementById(i);return x&&x.value});if(!typing)N(!0)};
+ try{r.child("portfolio").on("value",s=>{S.p=s.val()||{};re()},()=>{S.sub=false});r.child("lessons").on("value",s=>{S.l=s.val()||{};re()},()=>{})}catch(e){S.sub=false}}
+const tabs=(sel)=>'<div style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0">'+[["all","All terms"],["this","This term"]].map(x=>'<button class="btn sm'+(S.tf===x[0]?"":" ghost")+'" data-tb="pftf" data-f="'+x[0]+'">'+x[1]+'</button>').join("")+'</div>';
+
+window.__pfView=function(){attach();const adm=isAdmin(),cc=String(n.ui.cls);if(!adm&&S.dc!==cc){S.dc=cc;S.ds=""}
+ let h='<h2>Teaching portfolio</h2>';
+ if(!root())h+='<div class="notice">Not connected to the school online yet. The portfolio shows when you are connected.</div>';
+ if(S.p===null&&root())h+='<div class="empty">Loading...</div>';
+ if(S.ds)return h+detail();
+ h+=tabs();
+ if(!adm){const names=j(cc),mine=new Set((asg(cc)||[]).map(i=>names[i])),subs=names.filter(x=>mine.has(x));h+='<p class="muted">Your portfolio for '+U(cc)+'. Tap a subject to add homework, exercises and teaching notes. The Head Teacher can see everything you add.</p>';
+  return h+((subs.length?subs:names).map(s=>{const st=stats(cc,s);return card('<b>'+u(s)+'</b><div class="muted" style="font-size:12.5px">'+summ(st)+'</div><div class="tools"><button class="btn sm" data-tb="pfopen" data-c="'+u(cc)+'" data-s="'+u(s)+'">Open portfolio</button></div>')}).join(""))}
+ h+='<p class="muted">Monitor every class and subject. Tap a subject to read its portfolio and vet entries.</p><div class="tools"><button class="btn ghost sm" data-tb="pfreport">Print monitoring report</button></div>';
+ for(let c=1;c<=9;c++){let nm;try{nm=j(c)}catch(e){continue}if(!nm||!nm.length)continue;const rows=nm.map(s=>({s,st:stats(c,s)})),act=rows.filter(r=>r.st.L.length).length,flags=rows.reduce((a,r)=>a+(r.st.L.length||r.st.lessons?flagOf(r.st).length:0),0);
+  h+='<details style="margin:10px 0"'+(String(c)===cc?" open":"")+'><summary><b>'+u(U(c))+'</b> <span class="muted">('+act+' of '+nm.length+' subjects with entries'+(flags?", "+flags+" to check":"")+')</span></summary>'+rows.map(r=>{const fl=flagOf(r.st);return card('<b>'+u(r.s)+'</b>'+(r.st.by.length?' <span class="muted">'+u(r.st.by.join(", "))+'</span>':"")+'<div class="muted" style="font-size:12.5px">'+summ(r.st)+(r.st.last?' &middot; last '+u(tS(r.st.last)):"")+'</div>'+(fl.length?'<div style="color:var(--warn);font-size:12.5px;margin-top:2px">'+u(fl.join(" · "))+'</div>':"")+'<div class="tools"><button class="btn sm" data-tb="pfopen" data-c="'+c+'" data-s="'+u(r.s)+'">Open</button></div>',fl.length?"border-left:5px solid var(--warn);":"")}).join("")+'</details>'}
+ return h};
+function detail(){const adm=isAdmin(),c=S.dc,s=S.ds,st=stats(c,s),f=n.ui.pfT||"all";
+ let h='<div class="tools"><button class="btn ghost sm" data-tb="pfback">&larr; Back</button></div><h3>'+u(U(c))+' &middot; '+u(s)+'</h3><p class="muted">'+summ(st)+'</p>'+tabs();
+ h+='<h3>Add to the portfolio</h3><div class="form"><div><label for="pf_type">Type</label><select id="pf_type">'+TYPES.map(x=>'<option value="'+x[0]+'">'+x[1]+'</option>').join("")+'</select></div><div><label for="pf_date">Date</label><input id="pf_date" type="date" value="'+today()+'"></div><div><label for="pf_due">Hand-in date (homework)</label><input id="pf_due" type="date"></div><div style="grid-column:1/-1"><label for="pf_title">Title</label><input id="pf_title" placeholder="e.g. Adding fractions: exercise 3"></div><div style="grid-column:1/-1"><label for="pf_text">Details, questions or notes (you can paste)</label><textarea id="pf_text" rows="6" style="width:100%"></textarea></div></div><div class="tools"><button class="btn" data-tb="pfadd">Add to portfolio</button><button class="btn ghost sm" data-tb="pfprint">Print this portfolio</button></div>';
+ h+='<h3>Entries</h3><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px">'+[["all","All"]].concat(TYPES).concat([["lesson","Lessons"]]).map(x=>'<button class="btn sm'+(f===x[0]?"":" ghost")+'" data-tb="pftype" data-f="'+x[0]+'">'+x[1]+'</button>').join("")+'</div>';
+ const L=st.L.filter(x=>f==="all"||x.type===f).sort((a,b)=>(b.date||"")>(a.date||"")?1:-1);
+ h+=L.length?L.map(x=>card('<div class="muted" style="font-size:12.5px">'+u(TL[x.type]||x.type)+' &middot; '+u(dS(x.date))+' &middot; '+u(x.by||"")+'</div><b>'+u(x.title||"(no title)")+'</b> '+stBadge(x)+(x.due?'<div class="muted" style="font-size:12.5px">Hand in: '+u(dS(x.due))+'</div>':"")+(x.note?'<div style="margin:4px 0"><b>Comment from '+u(x.vby||"Head Teacher")+':</b> '+u(x.note)+'</div>':"")+(x.text?'<details><summary><b>Read</b></summary><div style="white-space:pre-wrap;margin-top:4px">'+u(x.text)+'</div></details>':"")+'<div class="tools">'+(adm?'<button class="btn sm" data-tb="pfok" data-src="'+x.src+'" data-id="'+u(x.id)+'">Approve</button><button class="btn ghost sm" data-tb="pfret" data-src="'+x.src+'" data-id="'+u(x.id)+'">Return with comment</button>':"")+(x.src==="p"&&(adm||x.by===me())?'<button class="btn warn sm" data-tb="pfdel" data-id="'+u(x.id)+'">Delete</button>':"")+(x.src==="l"?'<span class="muted" style="font-size:12.5px">Open Lesson plans to edit or share the PDF</span>':"")+'</div>')).join(""):'<div class="empty">Nothing in this portfolio yet.</div>';
+ return h}
+function printPf(){const c=S.dc,s=S.ds,L=stats(c,s).L.sort((a,b)=>(a.date||"")>(b.date||"")?1:-1);
+ J('<div class="tbl-print" style="font-family:\'Times New Roman\',serif;color:#111"><div style="text-align:center;border-bottom:2pt solid #0A4F3D;padding-bottom:3mm;margin-bottom:4mm"><div style="font:700 17pt \'Times New Roman\',serif;color:#0A4F3D">'+u(n.settings.school)+'</div><div style="font:700 13pt \'Times New Roman\',serif;margin-top:1mm">TEACHING PORTFOLIO: '+u(U(c))+' - '+u(s)+'</div><div style="font-size:10.5pt">'+u(curTerm())+'</div></div><table style="border-collapse:collapse;width:100%;table-layout:fixed"><colgroup><col style="width:4%"><col style="width:12%"><col style="width:13%"><col style="width:13%"><col style="width:30%"><col style="width:11%"><col style="width:17%"></colgroup><thead><tr><th style="'+TH+'">No.</th><th style="'+TH+'">Date</th><th style="'+TH+'">Type</th><th style="'+TH+'">Teacher</th><th style="'+TH+'">Title</th><th style="'+TH+'">Status</th><th style="'+TH+'">Comment / sign</th></tr></thead><tbody>'+L.map((x,i)=>'<tr style="page-break-inside:avoid"><td style="'+TD+'">'+(i+1)+'</td><td style="'+TD+'">'+u(x.date||"")+'</td><td style="'+TD+'">'+u(TL[x.type]||"")+'</td><td style="'+TD+'">'+u(x.by||"")+'</td><td style="'+TD+'">'+u(x.title||"")+'</td><td style="'+TD+'">'+(x.status==="approved"?"Vetted":x.status==="returned"?"Returned":"Not vetted")+'</td><td style="'+TD+'">'+u(x.note||"")+'</td></tr>').join("")+'</tbody></table><div style="display:flex;gap:12mm;margin-top:12mm;font-size:10pt"><div style="flex:1;border-top:1pt solid #000;text-align:center;padding-top:1.5mm">Teacher</div><div style="flex:1;border-top:1pt solid #000;text-align:center;padding-top:1.5mm">Head Teacher / Supervisor</div></div></div>',!1,!1)}
+function printReport(){const rows=[];for(let c=1;c<=9;c++){let nm;try{nm=j(c)}catch(e){continue}(nm||[]).forEach(s=>{const st=stats(c,s);rows.push({c,s,st})})}
+ J('<div class="tbl-print" style="font-family:\'Times New Roman\',serif;color:#111"><div style="text-align:center;border-bottom:2pt solid #0A4F3D;padding-bottom:3mm;margin-bottom:4mm"><div style="font:700 17pt \'Times New Roman\',serif;color:#0A4F3D">'+u(n.settings.school)+'</div><div style="font:700 13pt \'Times New Roman\',serif;margin-top:1mm">TEACHING PORTFOLIO MONITORING REPORT</div><div style="font-size:10.5pt">'+u(curTerm())+'</div></div><table style="border-collapse:collapse;width:100%;table-layout:fixed"><colgroup><col style="width:8%"><col style="width:16%"><col style="width:16%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:9%"><col style="width:19%"></colgroup><thead><tr><th style="'+TH+'">Class</th><th style="'+TH+'">Subject</th><th style="'+TH+'">Teacher</th><th style="'+TH+'">Lessons</th><th style="'+TH+'">Vetted</th><th style="'+TH+'">Home-work</th><th style="'+TH+'">Exer-cises</th><th style="'+TH+'">Notes</th><th style="'+TH+'">Last entry</th></tr></thead><tbody>'+rows.map(r=>'<tr style="page-break-inside:avoid"><td style="'+TD+'">'+u(U(r.c))+'</td><td style="'+TD+'">'+u(r.s)+'</td><td style="'+TD+'">'+u(r.st.by.join(", "))+'</td><td style="'+TD+'">'+r.st.lessons+'</td><td style="'+TD+'">'+r.st.vet+'</td><td style="'+TD+'">'+r.st.hw+'</td><td style="'+TD+'">'+r.st.ex+'</td><td style="'+TD+'">'+r.st.nt+'</td><td style="'+TD+'">'+(r.st.last?u(tS(r.st.last)):"-")+'</td></tr>').join("")+'</tbody></table></div>',!1,!1)}
+
+document.addEventListener("click",async e=>{const t=e.target.closest&&e.target.closest("[data-tb^='pf']");if(!t||!ROLE||isParent())return;const a=t.dataset.tb,adm=isAdmin();
+ if(a==="pfopen"){S.dc=String(t.dataset.c);S.ds=t.dataset.s;n.ui.pfT="all";N(!0);window.scrollTo(0,0)}
+ else if(a==="pfback"){S.ds="";N(!0)}
+ else if(a==="pftf"){S.tf=t.dataset.f;N(!0)}
+ else if(a==="pftype"){n.ui.pfT=t.dataset.f;N(!0)}
+ else if(a==="pfprint")printPf();
+ else if(a==="pfreport"){if(adm)printReport()}
+ else if(a==="pfadd"){const r=root();if(!r){R("You are not connected to the school online. Connect and try again.");return}const title=val("pf_title"),text=val("pf_text");if(!title&&!text){R("Type a title or the details first");return}
+  const id=Date.now().toString(36)+Math.random().toString(36).slice(2,5);try{await r.child("portfolio/"+id).set({id,type:val("pf_type")||"notes",cls:S.dc,clsLabel:U(S.dc),sub:S.ds,by:me(),date:val("pf_date")||today(),due:val("pf_due")||"",title:title||(text.slice(0,50)),text,term:curTerm(),createdAt:Date.now(),status:""});["pf_title","pf_text","pf_due"].forEach(i=>{const x=document.getElementById(i);if(x)x.value=""});R("Added to the portfolio");N(!0)}catch(er){R("Could not save: "+(er&&er.code||"error"))}}
+ else if(a==="pfdel"){const r=root();if(r&&confirm("Delete this entry?")){try{await r.child("portfolio/"+t.dataset.id).remove()}catch(er){R("Could not delete")}}}
+ else if(a==="pfok"||a==="pfret"){if(!adm)return;const r=root();if(!r)return;let nt=prompt(a==="pfok"?"Comment (optional)":"What must the teacher correct?","");if(nt===null)return;nt=nt.trim();if(a==="pfret"&&!nt){R("Write the comment first");return}
+  const path=(t.dataset.src==="l"?"lessons/":"portfolio/")+t.dataset.id;try{await r.child(path).update({status:a==="pfok"?"approved":"returned",vetNote:nt,vetBy:me(),vetAt:Date.now()});R(a==="pfok"?"Approved":"Returned to the teacher");N(!0)}catch(er){R("Could not save: "+(er&&er.code||"error"))}}
+},false);
+/* keep a copy of homework set in the Homework page */
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-tb='hwadd']");if(!t||!ROLE)return;const r=root(),task=val("hw_t");if(!r||!task)return;const id=Date.now().toString(36)+Math.random().toString(36).slice(2,5),sub=val("hw_s");
+ try{r.child("portfolio/"+id).set({id,type:"homework",cls:String(n.ui.cls),clsLabel:U(n.ui.cls),sub,by:me(),date:today(),due:val("hw_d"),title:task.slice(0,60),text:task,term:curTerm(),createdAt:Date.now(),status:""})}catch(er){}},true);
+jt.portfolio=()=>window.__pfView();
+["portfolio"].forEach(k=>{if(TEACH_TABS.indexOf(k)<0)TEACH_TABS.push(k)});
+const prevAll=window.__allTabs;
+window.__allTabs=l=>{const base=prevAll(l).slice(),at=base.findIndex(x=>x[0]==="homework");base.splice(at<0?base.length:at+1,0,["portfolio","Teaching portfolio",'<path d="M3 7h18v13H3zM8 7V4h8v3M3 13h18"/>']);return base};
+})();
+/* ===== Ghana curriculum subjects (NaCCA standards-based curriculum KG-B6, Common Core Programme B7-B9) ===== */
+(function(){
+const canon=nm=>{const x=String(nm||"").toUpperCase().replace(/[^A-Z0-9 ]+/g," ").replace(/\s+/g," ").trim();
+ if(/RELIGIOUS/.test(x)||/^R M E$/.test(x)||x==="RME")return"RME";if(/^GHANAIAN LANG/.test(x))return"GHLANG";if(/OUR WORLD|^OWOP$/.test(x))return"OWOP";
+ if(/^PHYSICAL (AND HEALTH )?EDUCATION/.test(x)||x==="P E"||x==="PE")return"PE";if(/^HISTORY/.test(x))return"HISTORY";if(/CREATIVE ARTS/.test(x))return"CREATIVE";
+ if(/^COMPUTING/.test(x)||x==="ICT")return"COMPUTING";if(/SCIENCE/.test(x)&&!/SOCIAL/.test(x))return"SCIENCE";if(/^ARABIC/.test(x))return"ARABIC";if(/^FRENCH/.test(x))return"FRENCH";
+ if(/CITIZENSHIP/.test(x))return"CITIZEN";if(/^CHINESE/.test(x))return"CHINESE";return x};
+const OFFICIAL=c=>c<=6?["OUR WORLD OUR PEOPLE","PHYSICAL EDUCATION"]:["PHYSICAL AND HEALTH EDUCATION"];
+const EXTRA={arabic:{n:"ARABIC",from:1},french:{n:"FRENCH",from:4},citizen:{n:"CITIZENSHIP EDUCATION",from:1,to:6},chinese:{n:"CHINESE",from:1,to:6}};
+function plan(classes,opts){const out={};classes.forEach(c=>{const have=new Set(j(c).map(canon)),add=[];const want=OFFICIAL(c).slice();Object.keys(EXTRA).forEach(k=>{const e=EXTRA[k];if(opts[k]&&c>=e.from&&c<=(e.to||9))want.push(e.n)});want.forEach(w=>{if(!have.has(canon(w))){add.push(w);have.add(canon(w))}});if(add.length)out[c]=add});return out}
+const chk=(id,t)=>'<label style="display:flex;gap:8px;align-items:flex-start;margin:6px 0"><input type="checkbox" id="'+id+'" style="width:auto;margin-top:4px"><span>'+t+'</span></label>';
+const prev=window.__subjectsView;
+window.__subjectsView=function(){let h=prev();if(!isAdmin())return h;
+ return h+'<h3>Ghana curriculum subjects</h3><p class="muted">Adds the subjects of the NaCCA standards-based curriculum that your classes are missing: Our World Our People and Physical Education for Basic 1 to 6, and Physical and Health Education for Basic 7 to 9. Your existing subjects, marks and their order are not changed. New subjects are added at the end.</p><div class="tools"><button class="btn" data-tb="cuall">Add to all classes (Basic 1 to 9)</button><button class="btn ghost" data-tb="cuone">Add to '+U(n.ui.cls)+' only</button></div><p class="muted" style="margin-top:10px"><b>Optional extras</b>, tick the ones your school teaches:</p>'+chk("cu_arabic","Arabic (Basic 1 to 9)")+chk("cu_french","French (Basic 4 to 9)")+chk("cu_citizen","Citizenship Education (Basic 1 to 6). Proposed in the 2026 revised KG to Primary 6 curriculum, not yet adopted by government")+chk("cu_chinese","Chinese (Basic 1 to 6). Optional language proposed in the 2026 revised curriculum, not yet adopted")+'<h3>Nursery and KG learning areas</h3><p class="muted">The KG curriculum has four learning areas: Language and Literacy, Numeracy, Creative Arts, and Our World Our People. This adds them as sections on the Nursery 1, Nursery 2, KG 1 and KG 2 report cards, each with a few skills you can edit.</p><div class="tools"><button class="btn ghost" data-tb="cukg">Add the four learning areas to Nursery and KG cards</button></div>'};
+const AREAS=[["LANGUAGE AND LITERACY",["Listens and responds to stories and instructions","Speaks clearly in sentences","Recognises letters and their sounds","Holds a pencil and writes letters","Reads simple words"]],["NUMERACY",["Counts objects","Recognises and writes numbers","Compares sizes and quantities","Sorts and arranges objects in patterns","Adds and shares small numbers of objects"]],["CREATIVE ARTS",["Draws and colours with control","Sings songs and rhymes","Moves and dances to music","Models with clay and other materials"]],["OUR WORLD OUR PEOPLE",["Names parts of the body and keeps clean","Talks about family, school and community","Cares for the environment","Knows Ghanaian symbols, culture and good manners"]]];
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-tb^='cu']");if(!t||!ROLE||!isAdmin())return;const a=t.dataset.tb,o=k=>{const x=document.getElementById("cu_"+k);return !!(x&&x.checked)};
+ if(a==="cuall"||a==="cuone"){const cl=a==="cuall"?[1,2,3,4,5,6,7,8,9]:[+n.ui.cls],p=plan(cl,{arabic:o("arabic"),french:o("french"),citizen:o("citizen"),chinese:o("chinese")}),ks=Object.keys(p);if(!ks.length){R("Nothing to add. These classes already have the subjects.");return}
+  const msg=ks.map(c=>U(c)+": "+p[c].join(", ")).join("\n");if(!confirm("Add these subjects at the end of each list?\n\n"+msg))return;
+  if(!AU().subs)AU().subs={};ks.forEach(c=>{const names=j(c).slice().concat(p[c]);setSubs(c,names)});saveAuth();b();N(!0);R("Subjects added to "+ks.length+" class"+(ks.length===1?"":"es"))}
+ else if(a==="cukg"){const d=nur();let added=0;PRE_KEYS.forEach(k=>{const secs=d.items[k];AREAS.forEach(ar=>{if(!secs.some(s=>String(s.title||"").toUpperCase()===ar[0])){secs.push({title:ar[0],items:ar[1].slice()});added++}})});
+  if(!added){R("The four learning areas are already on the cards");return}b();N(!0);R("Learning areas added to the Nursery and KG cards")}});
+})();
+/* ===== Curriculum browser: strands, sub-strands, content standards, indicators; coverage tracking ===== */
+(function(){
+const S={cur:null,cov:null,sub:false,sel:"",imp:false,prev:null,pend:null,od:{}};const isOp=(id,def)=>id in S.od?S.od[id]:def;
+const canonSubj=nm=>{const x=String(nm||"").toUpperCase().replace(/[^A-Z0-9 ]+/g," ").replace(/\s+/g," ").trim();
+ if(/^ENGLISH/.test(x))return"ENGLISH";if(/^MATH/.test(x))return"MATHEMATICS";if(/SOCIAL/.test(x))return"SOCIALSTUDIES";if(/SCIENCE/.test(x))return"SCIENCE";if(/RELIGIOUS|^R M E$|^RME$/.test(x))return"RME";
+ if(/^GHANAIAN LANG/.test(x))return"GHLANG";if(/CREATIVE ARTS/.test(x))return"CREATIVE";if(/^COMPUTING|^ICT/.test(x))return"COMPUTING";if(/^HISTORY/.test(x))return"HISTORY";if(/OUR WORLD/.test(x))return"OWOP";
+ if(/^PHYSICAL/.test(x))return"PE";if(/CAREER/.test(x))return"CAREERTECH";return x.replace(/ /g,"")};
+const key=(c,sn)=>c+"_"+canonSubj(sn);
+const LINKS={"1_MATHEMATICS":"https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B1-B3-2.pdf","2_MATHEMATICS":"https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B1-B3-2.pdf","3_MATHEMATICS":"https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B1-B3-2.pdf","4_MATHEMATICS":"https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6-1.pdf","5_MATHEMATICS":"https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6-1.pdf","6_MATHEMATICS":"https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/MATHEMATICS-BASIC-B4-B6-1.pdf","1_ENGLISH":"https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/ENGLISH-B1-B3-1.pdf","2_ENGLISH":"https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/ENGLISH-B1-B3-1.pdf","3_ENGLISH":"https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/ENGLISH-B1-B3-1.pdf"};
+for(let c=1;c<=6;c++){LINKS[c+"_RME"]="https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/RELIGIOUS-AND-MORAL-EDUCATION-B1-B6-1.pdf";LINKS[c+"_HISTORY"]="https://curriculumresources.edu.gh/basic/wp-content/uploads/2026/05/HISTORY-OF-GHANA-B1-B6-1.pdf"}
+const MINI={};
+MINI["1_MATHEMATICS"]=`S NUMBER
+SS Counting, Representation, Cardinality and Ordinality
+CS B1.1.1.1|Describe numbers and the relationship between numbers 0 to 100
+I B1.1.1.1.1|Use number names, counting sequences and how to count to find out "how many?"
+I B1.1.1.1.2|Identify numbers in different positions around a given number (0 to 100)
+I B1.1.1.1.3|Use number names and non-standard units for measuring (lengths and volumes) to count to find out "how long or how much?" up to 100
+I B1.1.1.1.4|Use comparative language to describe the relationship between quantities/numbers up to 100 using place value and the number line
+I B1.1.1.1.5|Represent the comparison of two numbers up to 100 using the symbols >, < or =
+I B1.1.1.1.6|Describe the relationship between quantities/numbers up to 100
+SS Number Operations (Addition, Subtraction, Multiplication and Division)
+CS B1.1.2.1|Develop a conceptual understanding of addition and subtraction
+I B1.1.2.1.1|Demonstrate understanding of addition as joining and finding how many altogether and subtraction as separating and finding how many left; numbers 0 to 20
+CS B1.1.2.2|Demonstrate an understanding of the concept of equality
+I B1.1.2.2.1|Use objects and pictorial models to solve word problems involving joining, separating and comparing sets within 20, with unknowns in any position
+I B1.1.2.2.2|Use the relationship between addition and subtraction to demonstrate understanding of equality for numbers within 20
+I B1.1.2.2.3|Generate and solve word problem situations when given a number sentence involving addition and subtraction of numbers within 20
+CS B1.1.2.3|Demonstrate fluency with addition and subtraction relationships
+I B1.1.2.3.1|Use strategies for solving basic addition facts (and related subtraction facts) to 10
+CS B1.1.2.4|Apply strategies for adding and subtracting to 20
+I B1.1.2.4.1|Use counting on, counting down and missing addend strategies for adding and subtracting within 20
+I B1.1.2.4.2|Solve one-step word problems involving addition and subtraction within 20 using a variety of strategies
+SS Fractions
+CS B1.1.3.1|Develop an understanding of halves using concrete and pictorial representations
+I B1.1.3.1.1|Understand the fraction one-half as the quantity obtained by taking 1 part when a whole is partitioned into two equal parts
+I B1.1.3.1.2|Count in halves using concrete and pictorial representations of halves
+SS Money
+CS B1.1.4.1|Identify coins, their values and the relationships among them in order to recognise the need for monetary transactions
+I B1.1.4.1.1|Recognise Ghanaian coins by name and value (one pesewa to one cedi) and describe the relationship among them
+S ALGEBRA
+SS Patterns and Relationships
+CS B1.2.1.1|Recognise, create, extend and describe non-numerical and simple numerical patterns
+I B1.2.1.1.1|Demonstrate an understanding of repeating patterns with 2 to 4 repeating elements
+S GEOMETRY AND MEASUREMENT
+SS 2D and 3D Shapes
+CS B1.3.1.1|Analyse attributes of two-dimensional shapes and three-dimensional objects to develop a general concept about their properties
+I B1.3.1.1.1|Distinguish between attributes that define a two-dimensional or three-dimensional figure and attributes that do not define the shape
+I B1.3.1.1.2|Identify three-dimensional shapes (spheres, cylinders, rectangular prisms including cubes, triangular prisms) and describe their attributes using formal geometric language
+I B1.3.1.1.3|Identify two-dimensional shapes (circles, triangles, rectangles, squares, rhombuses, hexagons) and describe their attributes using formal geometric language
+SS Position and Transformation
+CS B1.3.2.1|Describe the position of objects in space
+I B1.3.2.1.1|Tell the position of objects relative to other objects in space using words such as above, below, to the right
+SS Measurement: Length, Mass and Capacity
+CS B1.3.3.1|Demonstrate an understanding of measurement
+I B1.3.3.1.1|Develop an understanding of measuring as a process of comparing pairs of items using words such as smaller, longer, thinner, heavier, bigger
+S DATA
+SS Data Collection, Organisation, Interpretation, Presentation and Analysis
+CS B1.4.1.1|Organise, represent and interpret data
+I B1.4.1.1.1|Organise and represent (using pictures/objects) data with up to three categories
+I B1.4.1.1.2|Organise a given set of data into three categories, find the total number of data points, determine how many are in each category and compare the number in any two categories`;
+MINI["2_MATHEMATICS"]=`S NUMBER
+SS Counting, Representation, Cardinality and Ordinality
+CS B2.1.1.1|Count and estimate quantities from 0 to 1000
+I B2.1.1.1.1|Use number names, counting sequences and how to count to find out "how many?"
+I B2.1.1.1.2|Identify numbers in different positions around a given number in a number chart (1 to 1000)
+I B2.1.1.1.3|Use number names and non-standard units (marked 10s and 1s) for measuring (lengths and volumes) to count to find out "how long or how much?" up to 999
+I B2.1.1.1.4|Demonstrate a conceptual understanding of place value of whole numbers
+I B2.1.1.1.5|Represent number quantities up to 1000 in equivalent ways focusing on place value and equality
+I B2.1.1.1.6|Use place value to compare and order whole numbers using comparative language, numbers, and symbols (>, < or =)
+SS Number Operations (Addition, Subtraction, Multiplication and Division)
+CS B2.1.2.1|Demonstrate conceptual understanding of operations of addition and subtraction with sums up to 100
+I B2.1.2.1.1|Use conceptual understanding of addition and subtraction to add and subtract numbers to 100
+CS B2.1.2.2|Demonstrate an understanding of the concept of "not equal to" to solve addition and subtraction problems with sums up to 100
+I B2.1.2.2.1|Use the concept of "equal to" and "not equal to" to solve addition and subtraction problems with sums up to 100
+CS B2.1.2.3|Develop and use strategies for mentally computing basic addition and subtraction facts to 19
+I B2.1.2.3.1|Use mental strategies for basic addition facts to 19 and related subtraction facts to 19
+CS B2.1.2.4|Develop and use conventional and personal strategies for computing additions up to 100
+I B2.1.2.4.1|Use a conventional strategy to add and subtract within 100
+I B2.1.2.4.2|Use personal strategies to add and subtract within 100
+I B2.1.2.4.3|Solve one-step and multi-step word problems involving addition and subtraction within 100 using a variety of strategies based on place value, including algorithms
+SS Fractions
+CS B2.1.3.1|Develop an understanding of halves and fourths using concrete and pictorial representations
+I B2.1.3.1.1|Understand the fractions one-half and one-quarter as the quantity obtained by taking 1 part when a whole is partitioned into two or four equal parts
+I B2.1.3.1.2|Count in halves and quarters (fourths) using concrete and pictorial representations
+I B2.1.3.1.3|Determine the number of halves and quarters in a whole
+SS Money
+CS B2.1.4.1|Determine the value of coins and notes in order to solve monetary transactions
+I B2.1.4.1.1|Recognise Ghanaian coins and currency notes (at least 1 cedi to 50 cedis) and determine the value of a collection of coins and notes up to at least 50 Ghana cedis
+S ALGEBRA
+SS Patterns and Relationships
+CS B2.2.1.1|Recognise, create, extend, describe, and use patterns and rules to solve mathematical tasks
+I B2.2.1.1.1|Demonstrate an understanding of increasing and decreasing number patterns
+I B2.2.1.1.2|Identify, create and describe the rule for simple number patterns involving repeated addition or subtraction, skip counting and arrays of objects
+S GEOMETRY AND MEASUREMENT
+SS 2D and 3D Shapes
+CS B2.3.1.1|Describe and analyse 2D shapes and 3D objects
+I B2.3.1.1.1|Identify the common features or attributes of a collection of 3D objects (spheres, cylinders, cones, pyramids, cubes) of different dimensions or orientations
+I B2.3.1.1.2|Identify the common features or attributes of a collection of 2D shapes (squares, triangles, rectangles, circles, pentagons, hexagons) of different dimensions or orientations
+I B2.3.1.1.3|Create two-dimensional shapes based on given attributes, including number of sides and vertices
+SS Position and Transformation
+CS B2.3.2.1|Demonstrate that the length of an object does not change with its placement or direction
+I B2.3.2.1.1|Prove that the placement or direction of a shape or object does not change its length
+SS Measurement: Length, Capacity, Mass and Time
+CS B2.3.3.1|Use non-standard units for measuring lengths, heights, mass and distance around objects
+I B2.3.3.1.1|Demonstrate an understanding of how to measure lengths, capacities or mass, directly or indirectly, using non-standard units
+I B2.3.3.1.2|Develop an understanding of measuring as a process of comparing three or more items
+CS B2.3.3.2|Use standard units to measure lengths, heights, mass and distance around objects
+I B2.3.3.2.1|Recognise the need for a standard unit of measurement of length
+CS B2.3.3.3|Develop an understanding of the measurement of time taken by events using arbitrary units and the hour
+I B2.3.3.3.1|Read the calendar and solve problems involving the number of days in a week and months in a year
+I B2.3.3.3.2|Use arbitrary units and the hour on the clock to measure time to complete simple events
+S DATA
+SS Data Collection, Organisation, Presentation, Interpretation and Analysis
+CS B2.4.1.1|Collect and record data about self and others and use it to answer and pose questions
+I B2.4.1.1.1|Use tallies, checkmarks, charts, lists or objects to collect and organise data to answer and pose questions about themselves, others, or surroundings
+CS B2.4.1.2|Construct and interpret concrete graphs and pictographs
+I B2.4.1.2.1|Draw and interpret concrete graphs and pictographs`;
+function parseMini(t){const st=[];let S0,SS0,CS0;String(t).split(/\r?\n/).forEach(l=>{const m=/^(S|SS|CS|I)\s+(.*)$/.exec(l.trim());if(!m)return;const v=m[2];if(m[1]==="S"){S0={n:v,subs:[]};st.push(S0)}else if(m[1]==="SS"){if(!S0){S0={n:"General",subs:[]};st.push(S0)}SS0={n:v,cs:[]};S0.subs.push(SS0)}else{const p=v.split("|"),c=(p[0]||"").trim(),tx=(p[1]||"").trim();if(m[1]==="CS"){if(!SS0){if(!S0){S0={n:"General",subs:[]};st.push(S0)}SS0={n:"General",cs:[]};S0.subs.push(SS0)}CS0={c,t:tx,ind:[]};SS0.cs.push(CS0)}else{if(!CS0)return;CS0.ind.push({c,t:tx})}}});return{strands:st}}
+const BUILT={};Object.keys(MINI).forEach(k=>{BUILT[k]=parseMini(MINI[k])});
+/* ---- importer for text copied from the official NaCCA curriculum PDF ---- */
+function parseOfficial(text){const st=[];let S0=null,SS0=null,CS0=null,IND=null,mode="";const clean=l=>l.replace(/\s+/g," ").trim();
+ const ensureS=()=>{if(!S0){S0={n:"General",subs:[]};st.push(S0)}if(!SS0){SS0={n:"General",cs:[]};S0.subs.push(SS0)}};
+ String(text).split(/\r?\n/).forEach(raw=>{const l=clean(raw);if(!l)return;let m;
+  if(/^©|^CONTENT STANDARDS?\b|^SUBJECT SPECIFIC|^AND CORE COMPETENCIES|^INDICATORS AND EXEMPLARS|^Learners develop|^CONT.?D\.?$/i.test(l)){if(/^Learners develop/i.test(l))mode="skip";return}
+  if(m=/^STRAND\s*(\d+)\s*[:.\-]\s*(.+)$/i.exec(l)){S0={n:m[2].trim(),subs:[]};if(!st.some(x=>x.n.toUpperCase()===S0.n.toUpperCase()))st.push(S0);else S0=st.find(x=>x.n.toUpperCase()===S0.n.toUpperCase());SS0=null;CS0=null;IND=null;mode="";return}
+  if(m=/^SUB[- ]?STRAND\s*(\d+)\s*[:.\-]\s*(.+)$/i.exec(l)){if(!S0){S0={n:"General",subs:[]};st.push(S0)}const nm=m[2].trim();SS0=S0.subs.find(x=>x.n.toUpperCase()===nm.toUpperCase());if(!SS0){SS0={n:nm,cs:[]};S0.subs.push(SS0)}CS0=null;IND=null;mode="";return}
+  if(m=/^((?:B|KG)\d{1,2}\.\d+\.\d+\.\d+\.\d+)\s*[.:]?\s*(.*)$/.exec(l)){ensureS();if(!CS0){CS0={c:m[1].replace(/\.\d+$/,""),t:"",ind:[]};SS0.cs.push(CS0)}IND=CS0.ind.find(x=>x.c===m[1]);if(!IND){IND={c:m[1],t:""};CS0.ind.push(IND)}IND.t=clean(IND.t+" "+m[2]);mode="ind";return}
+  if(m=/^((?:B|KG)\d{1,2}\.\d+\.\d+\.\d+)\s*[.:]?\s*(.*)$/.exec(l)){ensureS();CS0=SS0.cs.find(x=>x.c===m[1]);if(!CS0){CS0={c:m[1],t:"",ind:[]};SS0.cs.push(CS0)}CS0.t=clean(CS0.t+" "+m[2]);IND=null;mode="cs";return}
+  if(/^E\.?\s?g\.?\b/i.test(l)){mode="skip";return}
+  if(mode==="ind"&&IND)IND.t=clean(IND.t+" "+l);else if(mode==="cs"&&CS0)CS0.t=clean(CS0.t+" "+l)});
+ st.forEach(s=>s.subs.forEach(b=>b.cs.forEach(c=>{c.t=c.t.replace(/\s*CONT.?D\.?$/i,"")})));return{strands:st}}
+const countI=d=>{let n2=0;((d&&d.strands)||[]).forEach(s=>s.subs.forEach(b=>b.cs.forEach(c=>{n2+=c.ind.length})));return n2};
+const allCodes=d=>{const o=[];((d&&d.strands)||[]).forEach(s=>s.subs.forEach(b=>b.cs.forEach(c=>c.ind.forEach(i=>o.push(i.c)))));return o};
+const getData=k=>{const c=S.cur&&S.cur[k];if(c&&c.json){try{return JSON.parse(c.json)}catch(e){}}return BUILT[k]||null};
+const covOf=k=>(S.cov&&S.cov[k])||{};
+const ck=c=>String(c).replace(/\./g,"_");
+const root=()=>window.__cloud&&window.__cloud._root?window.__cloud._root:null;
+const me=()=>{if(isAdmin())return AU().adminName||AU().adminTitle||"Head Teacher";const t=meT();return t&&t.name?t.name:"Teacher"};
+function attach(){const r=root();if(S.sub||!r)return;S.sub=true;const re=()=>{if(n.ui.tab!=="curriculum")return;const x=document.getElementById("cu_paste");if(x&&x.value)return;N(!0)};try{r.child("curriculum").on("value",s=>{S.cur=s.val()||{};re()},()=>{S.sub=false});r.child("coverage").on("value",s=>{S.cov=s.val()||{};re()},()=>{})}catch(e){S.sub=false}}
+const card=(h,ex)=>'<div style="border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:10px 12px;margin:8px 0;'+(ex||"")+'">'+h+'</div>';
+window.__curView=function(){attach();const c=+n.ui.cls,adm=isAdmin();let h='<h2>Curriculum</h2>';
+ if(S.sel){const k=S.sel,sn=(j(c)||[]).find(x=>key(c,x)===k)||k,d=getData(k),cov=covOf(k),codes=allCodes(d),done=codes.filter(x=>cov[ck(x)]).length;
+  h+='<div class="tools"><button class="btn ghost sm" data-tb="cuback">&larr; Back</button></div><h3>'+u(U(c))+' &middot; '+u(sn)+'</h3>';
+  if(S.imp&&adm)return h+importForm(k);
+  if(!d)return h+'<div class="empty">The curriculum for this subject is not loaded yet.</div>'+tools(k,adm);
+  h+='<p class="muted">'+codes.length+' indicators. Taught: <b>'+done+'</b> ('+(codes.length?Math.round(done*100/codes.length):0)+'%). Tick an indicator when it has been taught.</p>'+tools(k,adm);
+  d.strands.forEach((s,si)=>{const sid='s:'+k+':'+si;h+='<details data-od="'+sid+'" '+(isOp(sid,true)?'open ':'')+'style="margin:10px 0"><summary><b>Strand: '+u(s.n)+'</b></summary>';s.subs.forEach((b,bi)=>{const bid='b:'+k+':'+si+':'+bi;h+='<details data-od="'+bid+'" '+(isOp(bid,false)?'open ':'')+'style="margin:6px 0 6px 10px"><summary><b>Sub-strand: '+u(b.n)+'</b></summary>';b.cs.forEach(cs=>{h+='<div style="margin:8px 0 4px 8px;padding:6px 8px;background:var(--tint,#eef3ef);border-radius:8px"><b>'+u(cs.c)+'</b> &nbsp;'+u(cs.t)+'</div>';cs.ind.forEach(i=>{const t=cov[ck(i.c)];h+='<div style="display:flex;gap:8px;align-items:flex-start;margin:6px 0 6px 16px"><input type="checkbox" data-tb="cutick" data-k="'+u(k)+'" data-c="'+u(i.c)+'" '+(t?"checked":"")+' style="width:22px;height:22px;margin-top:2px"><div style="flex:1"><b>'+u(i.c)+'</b> '+u(i.t)+(t&&t.by?'<div class="muted" style="font-size:12px">Taught: '+u(t.by)+'</div>':"")+'<div><button class="btn ghost sm" data-tb="cuplan" data-k="'+u(k)+'" data-c="'+u(i.c)+'" data-s="'+u(sn)+'">Use in lesson plan</button></div></div></div>'})});h+='</details>'});h+='</details>'});
+  return h}
+ h+='<p class="muted">Strands, sub-strands, content standards and indicators for '+u(U(c))+'. Tap a subject. Use the class buttons at the top to change class.</p>';
+ (j(c)||[]).forEach(sn=>{const k=key(c,sn),d=getData(k),codes=allCodes(d),cov=covOf(k),done=codes.filter(x=>cov[ck(x)]).length,lk=LINKS[k];
+  h+=card('<b>'+u(sn)+'</b><div class="muted" style="font-size:12.5px">'+(d?codes.length+' indicators loaded &middot; taught '+done+' ('+Math.round(done*100/Math.max(1,codes.length))+'%)':"Not loaded yet")+'</div><div class="tools">'+(d?'<button class="btn sm" data-tb="cuopen" data-k="'+u(k)+'">Open</button>':"")+(adm?'<button class="btn ghost sm" data-tb="cuimp" data-k="'+u(k)+'">'+(d?"Replace":"Import")+' curriculum</button>':"")+(lk?'<a class="btn ghost sm" href="'+u(lk)+'" target="_blank" rel="noopener">Official PDF</a>':"")+'</div>')});
+ h+='<p class="muted" style="margin-top:14px">Official copies of every subject can be downloaded from the NaCCA curriculum resources site: curriculumresources.edu.gh</p>';
+ return h};
+const tools=(k,adm)=>'<div class="tools">'+(adm?'<button class="btn ghost sm" data-tb="cuimp" data-k="'+u(k)+'">Replace curriculum</button>':"")+(LINKS[k]?'<a class="btn ghost sm" href="'+u(LINKS[k])+'" target="_blank" rel="noopener">Official PDF</a>':"")+'</div>';
+function importForm(k){let h='<div class="notice">Open the official NaCCA curriculum PDF for this class, long-press and copy the pages you need (strand, sub-strand, content standards and indicators), then paste them below. The app picks out the strands, sub-strands and indicator codes by itself. Check the preview, then save.</div><textarea id="cu_paste" rows="10" style="width:100%" placeholder="Paste the curriculum text here"></textarea><div class="tools"><button class="btn" data-tb="cuparse" data-k="'+u(k)+'">Preview</button><button class="btn ghost" data-tb="cucancel">Cancel</button></div>';
+ if(S.prev){h+='<div class="notice" style="margin-top:8px"><b>Preview:</b> '+S.prev.strands.length+' strands, '+countI(S.prev)+' indicators.</div>'+S.prev.strands.map(s=>'<div><b>'+u(s.n)+'</b>: '+s.subs.map(b=>u(b.n)+' ('+b.cs.reduce((q,c)=>q+c.ind.length,0)+')').join("; ")+'</div>').join("")+(countI(S.prev)?'<div class="tools"><button class="btn" data-tb="cusave" data-k="'+u(k)+'">Save for all teachers</button></div>':'<div class="muted">No indicator codes found. Copy more of the page, including lines like B1.1.1.1.1</div>')}
+ return h}
+document.addEventListener("click",async e=>{const t=e.target.closest&&e.target.closest("[data-tb^='cu']");if(!t||!ROLE||isParent())return;const a=t.dataset.tb,k=t.dataset.k,adm=isAdmin();
+ if(a==="cuopen"){S.sel=k;S.imp=false;N(!0);window.scrollTo(0,0)}
+ else if(a==="cuback"){S.sel="";S.imp=false;S.prev=null;N(!0)}
+ else if(a==="cuimp"){if(!adm)return;S.sel=k;S.imp=true;S.prev=null;N(!0)}
+ else if(a==="cucancel"){S.imp=false;S.prev=null;N(!0)}
+ else if(a==="cuparse"){const x=document.getElementById("cu_paste");S.prev=parseOfficial(x?x.value:"");const v=x?x.value:"";N(!0);const y=document.getElementById("cu_paste");if(y)y.value=v}
+ else if(a==="cusave"){if(!adm||!S.prev)return;const r=root();if(!r){R("Not connected to the school online");return}try{await r.child("curriculum/"+k).set({json:JSON.stringify(S.prev),by:me(),at:Date.now()});S.imp=false;S.prev=null;R("Curriculum saved for all teachers");N(!0)}catch(er){R("Could not save: "+(er&&er.code||"error"))}}
+ else if(a==="cuplan"){const d=getData(k);let ind=null,sub="",std="";if(d)d.strands.forEach(s=>s.subs.forEach(b=>b.cs.forEach(cs=>cs.ind.forEach(i=>{if(i.c===t.dataset.c){ind=i;sub=b.n;std=cs}}))));if(!ind)return;S.pend={sub:t.dataset.s,ind:(std?std.c+" "+std.t+"\n":"")+ind.c+" "+ind.t,topic:sub};n.ui.tab="lessons";N(!0);window.scrollTo(0,0)}});
+document.addEventListener("change",async e=>{const t=e.target;if(!t||!t.dataset||t.dataset.tb!=="cutick"||!ROLE||isParent())return;const r=root();if(!r){R("Not connected to the school online");t.checked=!t.checked;return}
+ try{if(t.checked)await r.child("coverage/"+t.dataset.k+"/"+ck(t.dataset.c)).set({by:me(),at:Date.now()});else await r.child("coverage/"+t.dataset.k+"/"+ck(t.dataset.c)).remove()}catch(er){R("Could not save: "+(er&&er.code||"error"));t.checked=!t.checked}});
+/* prefill the lesson plan form when "Use in lesson plan" was tapped */
+const prevL=window.__lessonView;window.__lessonView=function(){let h=prevL();if(S.pend){const p=S.pend;S.pend=null;
+ h=h.replace('<textarea id="lp_ind" rows="1" style="width:100%"></textarea>','<textarea id="lp_ind" rows="3" style="width:100%">'+u(p.ind)+'</textarea>').replace('<textarea id="lp_topic" rows="1" style="width:100%"></textarea>','<textarea id="lp_topic" rows="1" style="width:100%">'+u(p.topic)+'</textarea>');
+ const o='<option>'+u(p.sub)+'</option>';if(h.indexOf(o)>=0)h=h.replace('<select id="lp_sub">','<select id="lp_sub">').replace(o,'<option selected>'+u(p.sub)+'</option>')}return h};
+window.__curParse=parseOfficial;document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.dataset&&d.dataset.od)S.od[d.dataset.od]=d.open},true);
+jt.curriculum=()=>window.__curView();
+if(TEACH_TABS.indexOf("curriculum")<0)TEACH_TABS.push("curriculum");
+const prevAll=window.__allTabs;
+window.__allTabs=l=>{const base=prevAll(l).slice(),at=base.findIndex(x=>x[0]==="portfolio");base.splice(at<0?base.length:at+1,0,["curriculum","Curriculum",'<path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4V4zM8 9h8M8 13h8M8 17h4"/>']);return base};
+})();
+
+
+
+
 
 
 
