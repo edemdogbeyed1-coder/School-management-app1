@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src https://sba-for-basic-school-36fc9-default-rtdb.europe-west1.firebasedatabase.app">
+<title>Report cards for parents</title>
+<style id="schoolCss"></style>
+<style>
+body{margin:0;background:#f2f4ef;color:#111;font-family:system-ui,sans-serif}
+#gate{max-width:420px;margin:0 auto;padding:18px}
+#gate h1{font-size:20px}
+#gate label{display:block;margin:12px 0 4px;font-weight:600}
+#gate input,#gate select{width:100%;box-sizing:border-box;padding:12px;font-size:16px;border:1px solid #9ab;border-radius:8px;background:#fff;color:#111}
+#gate button,#bar button{padding:12px 14px;font-size:16px;border:0;border-radius:8px;background:#0A4F3D;color:#fff;margin-top:10px;width:100%}
+#msg{color:#a12b22;min-height:22px;margin-top:8px}
+#bar{max-width:800px;margin:0 auto;padding:10px}
+#printRoot{display:block!important;max-width:800px;margin:0 auto;background:#fff;overflow-x:auto}
+@media print{#gate,#bar{display:none!important}body{background:#fff}#printRoot{max-width:none}}
+</style>
+</head>
+<body>
+<div id="gate">
+<h1>Report cards for parents</h1>
+<label for="ward">Your ward's name</label><input id="ward" autocomplete="off">
+<label for="cls">Class</label><select id="cls"></select>
+<label for="phone">Your registered phone number</label><input id="phone" type="tel" inputmode="numeric">
+<button id="go">Check report cards</button>
+<div id="msg" role="alert"></div>
+</div>
+<div id="bar" hidden><b id="who"></b><br><label>Report</label><select id="pick" style="width:100%;padding:10px;font-size:16px"></select><button id="pdf">Print or save as PDF</button></div>
+<div id="printRoot"></div>
+<script>
+(function(){
+var DB="https://sba-for-basic-school-36fc9-default-rtdb.europe-west1.firebasedatabase.app";
+var $=function(i){return document.getElementById(i)},say=function(t){$("msg").textContent=t};
+var names={N1:"Nursery 1",N2:"Nursery 2",K1:"KG 1",K2:"KG 2"};
+["N1","N2","K1","K2","1","2","3","4","5","6","7","8","9","done"].forEach(function(c){var o=document.createElement("option");o.value=c;o.textContent=c==="done"?"Completed school":names[c]||"Basic "+c;$("cls").appendChild(o)});
+var part=location.hash.slice(1),dot=part.indexOf("."),sid=part.slice(0,dot),token=part.slice(dot+1);
+if(dot<1||!/^[a-z0-9_-]+$/i.test(sid)||!/^[A-Za-z0-9_-]{20,}$/.test(token)){say("Open the full link the school sent to your phone.");$("go").disabled=true;return}
+var un=function(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})};
+function get(path){return fetch(DB+"/parent/"+encodeURIComponent(sid)+"/"+encodeURIComponent(path)+".json",{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("read");return r.json()})}
+function clean(html){var d=new DOMParser().parseFromString(html,"text/html");d.querySelectorAll("script,iframe,object,embed,link,meta,form").forEach(function(e){e.remove()});d.querySelectorAll("*").forEach(function(e){Array.prototype.slice.call(e.attributes).forEach(function(a){if(/^on/i.test(a.name)||/^\s*javascript:/i.test(a.value))e.removeAttribute(a.name)})});return d.body.innerHTML}
+var tries=0;
+$("go").onclick=async function(){
+ var ward=$("ward").value.trim().toLowerCase(),phone=$("phone").value.replace(/\D/g,"").slice(-9),cls=$("cls").value;
+ if(!ward||phone.length<9){say("Enter your ward's name and your full phone number.");return}
+ if(tries>=5){say("Too many wrong attempts. Close the page and try again later.");return}
+ say("Checking...");
+ try{
+  var rec=await get(token);
+  if(!rec){say("This link is no longer in use. Ask the school for a new one.");return}
+  if(rec.s==="owing"){say("This report card is not available yet because there are bills outstanding. Please contact the school.");return}
+  if(rec.s==="closed"){say("The school has not opened report cards yet. Please try again later.");return}
+  if(rec.s!=="open"){say("No report card has been released yet. Please try again later.");return}
+  var enc=new TextEncoder(),base=await crypto.subtle.importKey("raw",enc.encode(phone),"PBKDF2",false,["deriveKey"]);
+  var key=await crypto.subtle.deriveKey({name:"PBKDF2",salt:enc.encode(token),iterations:150000,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]);
+  var packed=new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:un(rec.iv)},key,un(rec.d)));
+  var data=JSON.parse(await new Response(new Blob([un(packed)]).stream().pipeThrough(new DecompressionStream("gzip"))).text());
+  var full=data.ward.toLowerCase();
+  if(!ward.split(/\s+/).every(function(w){return full.split(/\s+/).indexOf(w)>=0})||cls!==data.cls){tries++;say("The details do not match. Check the name, class and phone number.");return}
+  $("schoolCss").textContent=(await get("css"))||"";
+  $("gate").hidden=true;$("bar").hidden=false;$("who").textContent=data.school+" - "+data.ward;
+  data.reports.forEach(function(r,i){var o=document.createElement("option");o.value=i;o.textContent=r.label;$("pick").appendChild(o)});
+  var show=function(){var r=data.reports[+$("pick").value];$("printRoot").innerHTML=clean(r.html.replace(/\{\{(i[a-z0-9-]+)\}\}/g,function(m,h){return data.imgs[h]||""}))};
+  $("pick").value=data.reports.length-1;$("pick").onchange=show;show();say("")
+ }catch(e){tries++;say("The details do not match, or there is no internet. Please check and try again.")}
+};
+$("pdf").onclick=function(){window.print()};
+})();
+</script>
+</body>
+</html>
