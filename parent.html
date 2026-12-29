@@ -29,7 +29,7 @@ body{margin:0;background:#f2f4ef;color:#111;font-family:system-ui,sans-serif}
 <button id="go">Check report cards</button>
 <div id="msg" role="alert"></div>
 </div>
-<div id="bar" hidden><b id="who"></b><br><label>Child</label><select id="kid" style="width:100%;padding:10px;font-size:16px"></select><br><label>Report</label><select id="pick" style="width:100%;padding:10px;font-size:16px"></select><button id="pdf">Print or save as PDF</button></div>
+<div id="bar" hidden><b id="who"></b><br><div id="opts" style="display:flex;flex-direction:column;gap:6px"><button data-v="reports">End-of-term report card</button><button data-v="mid">Mid-term assessment report</button><button data-v="hw">Homework</button></div><label>Child</label><select id="kid" style="width:100%;padding:10px;font-size:16px"></select><br><label id="pickLabel">Report</label><select id="pick" style="width:100%;padding:10px;font-size:16px"></select><button id="pdf">Print or save as PDF</button></div>
 <div id="printRoot"></div>
 <script>
 (function(){
@@ -53,26 +53,40 @@ $("go").onclick=async function(){
   var token=btoa(String.fromCharCode.apply(null,new Uint8Array(digest))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
   var rec=await get(token);
   if(!rec){tries++;say("No report is available for these details. Check the phone number, or ask the school.");return}
-  if(rec.s==="owing"){say("This report card is not available yet because there are bills outstanding. Please contact the school.");return}
-  if(rec.s==="closed"){say("The school has not opened report cards yet. Please try again later.");return}
+  if(rec.s==="closed"){say("The school has not opened parent access yet. Please try again later.");return}
   if(rec.s!=="open"){say("No report card has been released yet. Please try again later.");return}
   var enc=new TextEncoder(),base=await crypto.subtle.importKey("raw",enc.encode(phone),"PBKDF2",false,["deriveKey"]);
   var key=await crypto.subtle.deriveKey({name:"PBKDF2",salt:enc.encode(token),iterations:150000,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]);
   var packed=new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:un(rec.iv)},key,un(rec.d)));
   var data=JSON.parse(await new Response(new Blob([un(packed)]).stream().pipeThrough(new DecompressionStream("gzip"))).text());
-  var fits=function(k){var full=k.name.toLowerCase().split(/\s+/);return cls===k.cls&&ward.split(/\s+/).every(function(w){return full.indexOf(w)>=0})};
+  var parts=function(t){return String(t).toLowerCase().replace(/[^a-z0-9\u00c0-\u024f\u0254\u025b ]+/g," ").split(/\s+/).filter(function(w){return w.length>1})};
+  var fits=function(k){var full=parts(k.name);return cls===k.cls&&parts(ward).some(function(w){return full.indexOf(w)>=0})};
   var first=data.wards.findIndex(fits);
-  if(first<0){tries++;say("The details do not match. Check the name, class and phone number.");return}
+  if(first<0){tries++;say("The phone number is correct, but the name or class does not match. Type one of your ward's names and choose the present class.");return}
   $("schoolCss").textContent=(await get("css"))||"";
   $("gate").hidden=true;$("bar").hidden=false;$("who").textContent=data.school;
   var opt=function(sel,i,label){var o=document.createElement("option");o.value=i;o.textContent=label;$(sel).appendChild(o)};
   data.wards.forEach(function(k,i){opt("kid",i,k.name)});
-  var show=function(){var r=data.wards[+$("kid").value].reports[+$("pick").value];$("printRoot").innerHTML=r?clean(r.html.replace(/\{\{(i[a-z0-9-]+)\}\}/g,function(m,h){return data.imgs[h]||""})):"<p style='padding:16px'>No report card has been released for this child yet.</p>"};
-  var kid=function(){var k=data.wards[+$("kid").value];$("pick").textContent="";k.reports.forEach(function(r,i){opt("pick",i,r.label)});$("pick").value=k.reports.length-1;show()};
+  var view="reports";
+  var esc=function(t){return String(t||"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+  var dmy=function(d){return String(d||"").split("-").reverse().join("/")};
+  var note=function(t){$("printRoot").innerHTML="<p style='padding:16px'>"+t+"</p>"};
+  var card=function(r){$("printRoot").innerHTML=clean(r.html.replace(/\{\{(i[a-z0-9-]+)\}\}/g,function(m,h){return data.imgs[h]||""}))};
+  var list=function(){var k=data.wards[+$("kid").value];return (view==="mid"?k.mid:k.reports)||[]};
+  var show=function(){var k=data.wards[+$("kid").value];
+   Array.prototype.forEach.call($("opts").children,function(x){x.style.opacity=x.dataset.v===view?"1":".55"});
+   $("pick").hidden=$("pickLabel").hidden=view==="hw";
+   if(view==="hw"){$("printRoot").innerHTML="<div style='padding:16px'><h2 style='margin:0 0 6px'>Homework for "+esc(k.name)+"</h2><p><b>Homework has been given to your ward. Please check and help him or her work it out.</b></p>"+((k.hw||[]).length?k.hw.map(function(h){return"<div style='border-top:1px solid #bbb;padding:10px 0'><b>"+esc(h.sub)+"</b><br><small>Given "+dmy(h.date)+(h.due?" &middot; Hand in "+dmy(h.due):"")+"</small><div style='white-space:pre-wrap;margin-top:6px'>"+esc(h.task)+"</div>"+(h.fid?"<button data-f='"+esc(h.fid)+"' data-n='"+esc(h.file)+"' style='margin-top:8px;padding:10px;border:0;border-radius:8px;background:#0A4F3D;color:#fff'>Download "+esc(h.file)+"</button>":"")+"</div>"}).join(""):"<p>No homework at the moment.</p>")+"</div>";return}
+   if(view==="reports"&&k.locked){$("pick").hidden=$("pickLabel").hidden=true;note("The end-of-term report card is locked because there are bills outstanding. Please contact the school. Mid-term reports and homework are still open.");return}
+   var r=list()[+$("pick").value];if(r)card(r);else note(view==="mid"?"No mid-term report has been released yet.":"No end-of-term report card has been released yet.")};
+  var fill=function(){$("pick").textContent="";list().forEach(function(r,i){opt("pick",i,r.label)});if(list().length)$("pick").value=list().length-1;show()};
+  var kid=function(){fill()};
+  Array.prototype.forEach.call($("opts").children,function(x){x.onclick=function(){view=x.dataset.v;fill()}});
   $("kid").value=first;$("kid").onchange=kid;$("pick").onchange=show;kid();say("")
- }catch(e){tries++;say("The details do not match, or there is no internet. Please check and try again.")}
+ }catch(e){if(e&&e.message==="read"){say("The school's records could not be read. Please tell the school.")}else if(e&&e.name==="TypeError"){say("No internet connection. Please try again.")}else{tries++;say("The page could not open this report. Check the phone number, or ask the school to update parent access.")}}
 };
 $("pdf").onclick=function(){window.print()};
+$("printRoot").addEventListener("click",async function(e){var t=e.target.closest("button[data-f]");if(!t||!/^hwf_[A-Za-z0-9_-]+$/.test(t.dataset.f))return;try{var url=await get(t.dataset.f);if(!url||url.indexOf("data:")!==0)throw 0;var i=url.indexOf(","),bytes=un(url.slice(i+1)),a=document.createElement("a");a.href=URL.createObjectURL(new Blob([bytes],{type:url.slice(5,i).split(";")[0]}));a.download=t.dataset.n||"homework";document.body.appendChild(a);a.click();a.remove()}catch(x){alert("The file could not be downloaded. Check the internet and try again.")}});
 })();
 </script>
 </body>
